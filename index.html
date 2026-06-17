@@ -1,462 +1,297 @@
 <!DOCTYPE html>
 <html lang="en-NZ">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Daydream Café | Coffee &amp; Brunch, Christchurch</title>
-<meta name="description" content="Daydream Café — a warm little spot in Christchurch for proper coffee, all-day brunch and fresh baking. Dine in, takeaway, or just drop by." />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Nunito+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-<!-- Favicon: a little coffee cup -->
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232b2230'/%3E%3Cpath d='M8 13h13v6a5 5 0 0 1-5 5h-3a5 5 0 0 1-5-5z' fill='none' stroke='%23d295a4' stroke-width='2'/%3E%3Cpath d='M21 14h2.5a2.5 2.5 0 0 1 0 5H21' fill='none' stroke='%23d295a4' stroke-width='2'/%3E%3Cpath d='M11 6c0 2-1.5 2.5-1.5 4M15 6c0 2-1.5 2.5-1.5 4' stroke='%23d295a4' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" />
-<meta property="og:title" content="Daydream Café | Coffee &amp; Brunch, Christchurch" />
-<meta property="og:description" content="A warm little spot in Christchurch for proper coffee, all-day brunch and fresh baking." />
-<meta property="og:type" content="website" />
-<meta property="og:image" content="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=1200&q=80&auto=format&fit=crop" />
-<style>
-  :root{
-    --cream:#fbf6f0;
-    --bone:#f1e7db;
-    --ink:#2b2230;        /* dark anchor: espresso plum */
-    --ink-soft:#5a4f5e;
-    --accent:#c77f92;     /* dusty rose */
-    --accent-deep:#a85f73;
-    --line:#e6d9cb;
-    --radius:18px;
-    --shadow:0 18px 50px -24px rgba(43,34,48,.45);
-    --maxw:1180px;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{
-    font-family:'Nunito Sans',-apple-system,BlinkMacSystemFont,sans-serif;
-    color:var(--ink);background:var(--cream);line-height:1.65;
-    -webkit-font-smoothing:antialiased;font-size:17px;
-  }
-  h1,h2,h3,.display{font-family:'Playfair Display',Georgia,serif;font-weight:600;line-height:1.12;letter-spacing:-.01em}
-  img{display:block;max-width:100%}
-  a{color:inherit;text-decoration:none}
-  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
-  .eyebrow{font-size:.78rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--accent-deep)}
-  .btn{display:inline-flex;align-items:center;gap:.5em;font-weight:800;font-size:.98rem;padding:.92em 1.5em;border-radius:999px;transition:transform .2s ease,box-shadow .2s ease,background .2s ease;cursor:pointer;border:none}
-  .btn-primary{background:var(--accent);color:#fff;box-shadow:0 12px 26px -12px var(--accent-deep)}
-  .btn-primary:hover{background:var(--accent-deep);transform:translateY(-2px)}
-  .btn-ghost{background:transparent;color:#fff;border:1.6px solid rgba(255,255,255,.6)}
-  .btn-ghost:hover{background:rgba(255,255,255,.12);transform:translateY(-2px)}
-  .btn-dark{background:var(--ink);color:#fff}
-  .btn-dark:hover{background:#3c3042;transform:translateY(-2px)}
-  section{padding:96px 0}
-  .section-head{max-width:640px;margin-bottom:54px}
-  .section-head h2{font-size:clamp(2rem,4.4vw,2.9rem);margin:.32em 0 .35em}
-  .section-head p{color:var(--ink-soft);font-size:1.06rem}
-  .bg-bone{background:var(--bone)}
-
-  /* ---------- NAV ---------- */
-  header.nav{position:sticky;top:0;z-index:50;background:rgba(251,246,240,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:72px}
-  .brand{display:flex;align-items:center;gap:.6em;font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700}
-  .brand .dot{width:11px;height:11px;border-radius:50%;background:var(--accent);display:inline-block;margin-bottom:2px}
-  .nav-links{display:flex;align-items:center;gap:34px}
-  .nav-links a{font-weight:700;font-size:.95rem;color:var(--ink-soft);transition:color .2s}
-  .nav-links a:hover{color:var(--accent-deep)}
-  .nav-cta{display:flex;align-items:center;gap:14px}
-  .nav-phone{font-weight:800;color:var(--ink)}
-  @media(max-width:860px){.nav-links{display:none}.nav-phone{display:none}}
-
-  /* ---------- HERO ---------- */
-  .hero{position:relative;min-height:90vh;display:flex;align-items:center;background:var(--ink);overflow:hidden}
-  .hero-slides{position:absolute;inset:0}
-  .hero-slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1.6s ease-in-out;filter:saturate(.92) contrast(1.03)}
-  .hero-slide.active{opacity:1}
-  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(43,34,48,.55) 0%,rgba(43,34,48,.62) 55%,rgba(43,34,48,.78) 100%);z-index:1}
-  .hero-inner{position:relative;z-index:2;color:#fff;padding:120px 0;max-width:760px}
-  .hero .eyebrow{color:#e9c2cd}
-  .hero h1{font-size:clamp(2.6rem,6.4vw,4.5rem);color:#fff;margin:.28em 0 .42em}
-  .hero h1 em{font-style:italic;color:#eac3cf;font-weight:500}
-  .hero p.lead{font-size:1.18rem;max-width:560px;color:rgba(255,255,255,.92)}
-  .hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
-  .hero-meta{margin-top:30px;display:flex;flex-wrap:wrap;gap:22px;font-weight:700;font-size:.92rem;color:rgba(255,255,255,.85)}
-  .hero-meta span{display:flex;align-items:center;gap:.5em}
-  .hero-meta svg{width:18px;height:18px;stroke:#eac3cf}
-
-  /* ---------- TRUST STRIP ---------- */
-  .trust{background:var(--cream);border-bottom:1px solid var(--line)}
-  .trust .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;padding-top:40px;padding-bottom:40px}
-  .trust-item{display:flex;gap:14px;align-items:flex-start}
-  .trust-item .ic{flex:0 0 auto;width:46px;height:46px;border-radius:50%;background:var(--bone);display:grid;place-items:center}
-  .trust-item svg{width:22px;height:22px;stroke:var(--accent-deep);fill:none;stroke-width:1.8}
-  .trust-item h4{font-family:'Nunito Sans',sans-serif;font-weight:800;font-size:1rem;margin-bottom:2px}
-  .trust-item p{font-size:.92rem;color:var(--ink-soft);line-height:1.5}
-  @media(max-width:760px){.trust .wrap{grid-template-columns:1fr;gap:20px}}
-
-  /* ---------- SERVICES ---------- */
-  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
-  .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:32px 28px;transition:transform .25s ease,box-shadow .25s ease}
-  .card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
-  .card .ic{width:52px;height:52px;border-radius:14px;background:var(--bone);display:grid;place-items:center;margin-bottom:20px}
-  .card .ic svg{width:26px;height:26px;stroke:var(--accent-deep);fill:none;stroke-width:1.7}
-  .card h3{font-size:1.32rem;margin-bottom:.4em}
-  .card p{color:var(--ink-soft);font-size:.98rem}
-  @media(max-width:880px){.cards{grid-template-columns:1fr 1fr}}
-  @media(max-width:600px){.cards{grid-template-columns:1fr}}
-
-  /* ---------- ABOUT ---------- */
-  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
-  .about-img{position:relative}
-  .about-img img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--radius);filter:saturate(.92) contrast(1.03)}
-  .about-img .tag{position:absolute;top:-14px;left:-14px;background:var(--accent);color:#fff;font-weight:800;font-size:.82rem;letter-spacing:.04em;padding:.7em 1.1em;border-radius:12px;box-shadow:var(--shadow)}
-  .checklist{list-style:none;margin-top:26px;display:grid;gap:14px}
-  .checklist li{display:flex;gap:12px;align-items:flex-start;font-weight:600}
-  .checklist .tick{flex:0 0 auto;width:24px;height:24px;border-radius:50%;background:var(--accent);display:grid;place-items:center;margin-top:2px}
-  .checklist .tick svg{width:13px;height:13px;stroke:#fff;stroke-width:3;fill:none}
-  .about p{color:var(--ink-soft);margin-bottom:14px}
-  @media(max-width:820px){.about-grid{grid-template-columns:1fr;gap:36px}.about-img .tag{left:10px}}
-
-  /* ---------- CREW ---------- */
-  .crew-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
-  .crew-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:34px 26px;text-align:center}
-  .avatar{width:84px;height:84px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;margin:0 auto 18px;font-family:'Playfair Display',serif;font-size:1.7rem;border:3px solid var(--accent);box-shadow:0 0 0 5px rgba(199,127,146,.14)}
-  .crew-card h3{font-size:1.22rem}
-  .crew-card .role{color:var(--accent-deep);font-weight:800;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;margin:.3em 0 .7em}
-  .crew-card p{color:var(--ink-soft);font-size:.94rem}
-  .badge{display:inline-block;background:var(--bone);color:var(--ink-soft);font-weight:800;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;padding:.5em .95em;border-radius:999px;margin-bottom:16px}
-  @media(max-width:820px){.crew-cards{grid-template-columns:1fr}}
-
-  /* ---------- REVIEWS ---------- */
-  .review-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
-  .review{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:30px 28px}
-  .stars{color:var(--accent);letter-spacing:2px;font-size:1.05rem;margin-bottom:14px}
-  .review p{font-size:1rem;color:var(--ink);margin-bottom:18px;font-style:italic}
-  .review .who{font-weight:800;font-size:.95rem}
-  .review .where{color:var(--ink-soft);font-size:.85rem;font-weight:600}
-  @media(max-width:880px){.review-cards{grid-template-columns:1fr}}
-
-  /* ---------- REVIEW FUNNEL BANNER ---------- */
-  .funnel{background:var(--ink);color:#fff;text-align:center}
-  .funnel .stars{justify-content:center;font-size:1.5rem;margin-bottom:10px;color:#eac3cf}
-  .funnel h2{font-size:clamp(1.9rem,4vw,2.6rem);color:#fff;margin-bottom:.4em}
-  .funnel p{color:rgba(255,255,255,.82);max-width:520px;margin:0 auto 28px}
-
-  /* ---------- CONTACT ---------- */
-  .contact{background:var(--ink);color:#fff}
-  .contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px}
-  .contact h2{color:#fff;font-size:clamp(2rem,4.4vw,2.8rem)}
-  .contact .eyebrow{color:#e9c2cd}
-  .contact-info{margin-top:28px;display:grid;gap:22px}
-  .ci-row{display:flex;gap:15px;align-items:flex-start}
-  .ci-row .ic{flex:0 0 auto;width:46px;height:46px;border-radius:12px;background:rgba(255,255,255,.08);display:grid;place-items:center}
-  .ci-row svg{width:21px;height:21px;stroke:#eac3cf;fill:none;stroke-width:1.8}
-  .ci-row .lbl{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.6);font-weight:800}
-  .ci-row a,.ci-row span.v{font-weight:700;color:#fff;font-size:1.05rem}
-  .ci-row a:hover{color:#eac3cf}
-  .hours{margin-top:8px;font-size:.95rem;color:rgba(255,255,255,.82);line-height:1.9}
-  .hours b{color:#fff}
-  form{background:#fff;border-radius:var(--radius);padding:34px 30px;color:var(--ink)}
-  form h3{font-size:1.4rem;margin-bottom:6px}
-  form .sub{color:var(--ink-soft);font-size:.95rem;margin-bottom:22px}
-  .field{margin-bottom:16px}
-  .field label{display:block;font-weight:700;font-size:.88rem;margin-bottom:6px}
-  .field input,.field textarea,.field select{width:100%;padding:.85em 1em;border:1.5px solid var(--line);border-radius:12px;font-family:inherit;font-size:1rem;background:var(--cream);color:var(--ink);transition:border .2s}
-  .field input:focus,.field textarea:focus,.field select:focus{outline:none;border-color:var(--accent)}
-  .field textarea{min-height:110px;resize:vertical}
-  .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-  form button{width:100%;justify-content:center;margin-top:6px}
-  @media(max-width:820px){.contact-grid{grid-template-columns:1fr;gap:36px}.row2{grid-template-columns:1fr}}
-
-  /* ---------- FOOTER ---------- */
-  footer{background:#231b28;color:rgba(255,255,255,.7);padding:54px 0 30px}
-  .foot-grid{display:flex;justify-content:space-between;flex-wrap:wrap;gap:30px;padding-bottom:30px;border-bottom:1px solid rgba(255,255,255,.1)}
-  .foot-brand{font-family:'Playfair Display',serif;font-size:1.5rem;color:#fff;font-weight:700;margin-bottom:8px}
-  .foot-grid p{max-width:330px;font-size:.92rem}
-  .foot-links{display:flex;flex-direction:column;gap:10px}
-  .foot-links a{font-weight:600;font-size:.92rem}
-  .foot-links a:hover{color:#eac3cf}
-  .foot-col h5{color:#fff;font-weight:800;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px}
-  .foot-bottom{padding-top:24px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:.84rem}
-
-  @media(prefers-reduced-motion:reduce){.hero-slide{transition:none}}
-</style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daydream Café | Café & Brunch, Christchurch</title>
+<meta name="description" content="A warm little café in central Christchurch for unhurried coffee, all-day brunch and house baking. Dine in, grab a takeaway, or enquire about your next catch-up.">
+<meta property="og:title" content="Daydream Café | Café & Brunch, Christchurch">
+<meta property="og:description" content="Unhurried coffee, all-day brunch and house baking in central Christchurch.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=1200&q=80&auto=format&fit=crop">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23251c14'/%3E%3Ctext x='50' y='70' font-family='Georgia,serif' font-size='58' fill='%23b9683f' text-anchor='middle'%3ED%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Epilogue:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-<!-- ===== NAV ===== -->
-<header class="nav">
+<!-- NAV -->
+<nav class="nav">
   <div class="wrap nav-inner">
-    <a href="#" class="brand">Daydream Café<span class="dot"></span></a>
-    <nav class="nav-links">
-      <a href="#menu">What we do</a>
-      <a href="#about">Our story</a>
-      <a href="#crew">The team</a>
+    <a href="#top" class="brand">Daydream<span>.</span> Café</a>
+    <div class="nav-links">
+      <a href="#menu">Menu</a>
+      <a href="#about">About</a>
+      <a href="#team">Our People</a>
       <a href="#reviews">Reviews</a>
-      <a href="#visit">Find us</a>
-    </nav>
+      <a href="#visit">Visit</a>
+    </div>
     <div class="nav-cta">
-      <a href="tel:+6433584859" class="nav-phone">03 358 4859</a>
-      <a href="#visit" class="btn btn-primary">Find us</a>
+      <a href="tel:+6433584859" class="btn btn-dark">Call +64 3 358 4859</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="top">
+  <div class="hero-slides" id="heroSlides">
+    <div class="hero-slide active" style="background-image:url('https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=1900&q=80&auto=format&fit=crop')"></div>
+    <div class="hero-slide" data-src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=1900&q=80&auto=format&fit=crop"></div>
+    <div class="hero-slide" data-src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?w=1900&q=80&auto=format&fit=crop"></div>
+    <div class="hero-slide" data-src="https://images.unsplash.com/photo-1559925393-8be0ec4767c8?w=1900&q=80&auto=format&fit=crop"></div>
+  </div>
+  <div class="wrap hero-inner">
+    <p class="eyebrow">Christchurch · Café &amp; All-Day Brunch</p>
+    <h1>Good coffee, slow mornings, a little corner to daydream.</h1>
+    <p class="lede">A warm neighbourhood café in central Christchurch — proper coffee, all-day brunch and baking made fresh each morning. Pull up a chair and stay a while.</p>
+    <div class="hero-actions">
+      <a href="#visit" class="btn btn-primary">Find us &amp; hours</a>
+      <a href="tel:+6433584859" class="btn btn-ghost">Call +64 3 358 4859</a>
     </div>
   </div>
 </header>
 
-<!-- ===== HERO ===== -->
-<section class="hero" id="top">
-  <div class="hero-slides" aria-hidden="true">
-    <div class="hero-slide active" style="background-image:url('https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=1900&q=80&auto=format&fit=crop')"></div>
-    <div class="hero-slide" data-src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=1900&q=80&auto=format&fit=crop"></div>
-    <div class="hero-slide" data-src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=1900&q=80&auto=format&fit=crop"></div>
-    <div class="hero-slide" data-src="https://images.unsplash.com/photo-1559496417-e7f25cb247f3?w=1900&q=80&auto=format&fit=crop"></div>
-  </div>
-  <div class="wrap hero-inner">
-    <span class="eyebrow">Christchurch · Coffee &amp; brunch</span>
-    <h1>Good coffee, slow mornings and<br><em>somewhere to settle in.</em></h1>
-    <p class="lead">A warm little café tucked into the neighbourhood — proper coffee, all-day brunch and baking that smells like the place you keep coming back to.</p>
-    <div class="hero-cta">
-      <a href="#visit" class="btn btn-primary">Find us &amp; hours</a>
-      <a href="tel:+6433584859" class="btn btn-ghost">Call 03 358 4859</a>
-    </div>
-    <div class="hero-meta">
-      <span><svg viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-5.2-7-11a7 7 0 1 1 14 0c0 5.8-7 11-7 11z" stroke-width="1.8"/><circle cx="12" cy="10" r="2.4" stroke-width="1.8"/></svg> Central Christchurch</span>
-      <span><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke-width="1.8"/><path d="M12 7v5l3 2" stroke-width="1.8" stroke-linecap="round"/></svg> Open 7 days from 7am</span>
-      <span><svg viewBox="0 0 24 24" fill="none"><path d="M5 13h13l-1.5 5.5a2 2 0 0 1-2 1.5H8.5a2 2 0 0 1-2-1.5z" stroke-width="1.8"/><path d="M16 13a4 4 0 0 0-8 0" stroke-width="1.8"/></svg> Dine in &amp; takeaway</span>
+<!-- TRUST STRIP -->
+<section class="trust" style="padding:0">
+  <div class="wrap">
+    <div class="trust-grid">
+      <div class="trust-item">
+        <svg fill="none" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+        <div><h4>Right in central Christchurch</h4><p>Easy to find, easy to park nearby — a handy spot for a morning catch-up or a working coffee.</p></div>
+      </div>
+      <div class="trust-item">
+        <svg fill="none" stroke-width="1.8" viewBox="0 0 24 24"><path d="M4 10h12a3 3 0 0 1 0 6h-1M4 10v6a4 4 0 0 0 4 4h4a4 4 0 0 0 4-4M7 4v2M11 4v2"/></svg>
+        <div><h4>Coffee made properly</h4><p>Carefully pulled espresso and a flat white worth slowing down for, every single cup.</p></div>
+      </div>
+      <div class="trust-item">
+        <svg fill="none" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7M5 10v9h14v-9M9 19v-5h6v5"/></svg>
+        <div><h4>Baked fresh, served warm</h4><p>Cabinet treats and brunch plates made in-house each morning — nothing sits around all day.</p></div>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- ===== TRUST STRIP ===== -->
-<div class="trust">
-  <div class="wrap">
-    <div class="trust-item">
-      <span class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-5.2-7-11a7 7 0 1 1 14 0c0 5.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.4"/></svg></span>
-      <div><h4>Right in the neighbourhood</h4><p>An easy walk-in spot in central Christchurch — no booking, no fuss, just come on in.</p></div>
-    </div>
-    <div class="trust-item">
-      <span class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M18 8h1a3 3 0 0 1 0 6h-1"/><path d="M6 8h12v5a5 5 0 0 1-5 5H11a5 5 0 0 1-5-5z"/><path d="M9 3c0 1.4-1 1.8-1 3M13 3c0 1.4-1 1.8-1 3"/></svg></span>
-      <div><h4>Coffee done properly</h4><p>Locally roasted beans, dialled in every morning and poured by people who actually care how it tastes.</p></div>
-    </div>
-    <div class="trust-item">
-      <span class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M3 12h4l2-6 4 12 2-6h6"/></svg></span>
-      <div><h4>Made fresh, all day</h4><p>Brunch, counter food and sweet things baked in-house — same care at 8am as at 2pm.</p></div>
-    </div>
-  </div>
-</div>
-
-<!-- ===== SERVICES / MENU ===== -->
-<section id="menu">
+<!-- SERVICES / MENU -->
+<section id="menu" class="bg-bone">
   <div class="wrap">
     <div class="section-head">
-      <span class="eyebrow">On the menu</span>
-      <h2>A little café that does a lot of small things well</h2>
-      <p>From your first flat white to a long lazy brunch, here's what you'll find when you drop by.</p>
+      <p class="eyebrow">On the menu</p>
+      <h2>From the first flat white to an unhurried weekend brunch.</h2>
+      <p>A short, honest menu we actually love making. Dine in, grab it to go, or order ahead for the office.</p>
     </div>
     <div class="cards">
       <div class="card">
-        <span class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M6 8h12v5a5 5 0 0 1-5 5H11a5 5 0 0 1-5-5z"/><path d="M18 8h1a3 3 0 0 1 0 6h-1"/><path d="M9 3c0 1.4-1 1.8-1 3M13 3c0 1.4-1 1.8-1 3"/></svg></span>
-        <h3>Espresso &amp; filter</h3>
-        <p>Flat whites, lattes, long blacks and a rotating single-origin filter for the coffee nerds. Oat, almond and trim all on hand.</p>
+        <div class="card-ico"><svg fill="none" stroke-width="1.8" viewBox="0 0 24 24"><path d="M4 10h12a3 3 0 0 1 0 6h-1M4 10v6a4 4 0 0 0 4 4h4a4 4 0 0 0 4-4M7 4v2M11 4v2"/></svg></div>
+        <h3>Espresso &amp; Filter</h3>
+        <p>Flat whites, long blacks, batch brew and the kind of mochas you order "just this once". Oat, almond and trim on hand.</p>
       </div>
       <div class="card">
-        <span class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M4 18h16"/><path d="M5 18V9a7 7 0 0 1 14 0v9"/><circle cx="12" cy="9" r="1.3"/></svg></span>
-        <h3>All-day brunch</h3>
-        <p>Eggs your way, big breakfasts, fluffy hotcakes and a couple of seasonal specials chalked up on the board each week.</p>
+        <div class="card-ico"><svg fill="none" stroke-width="1.8" viewBox="0 0 24 24"><path d="M5 5h14v6a5 5 0 0 1-5 5h-4a5 5 0 0 1-5-5V5zM9 2v2M12 2v2M15 2v2M3 20h18"/></svg></div>
+        <h3>All-Day Brunch</h3>
+        <p>Big breakfasts, eggs your way, smashed avo and a couple of changing specials chalked up on the board.</p>
       </div>
       <div class="card">
-        <span class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M5 11h14l-1 8a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z"/><path d="M9 11a3 3 0 0 1 6 0"/><path d="M12 5v3"/></svg></span>
-        <h3>Fresh baking &amp; cabinet</h3>
-        <p>Scones, slices, friands and a cabinet that's stacked by mid-morning. Grab one with your coffee or take a box home.</p>
+        <div class="card-ico"><svg fill="none" stroke-width="1.8" viewBox="0 0 24 24"><path d="M5 9h14l-1 11H6L5 9zM8 9V6a4 4 0 0 1 8 0v3"/></svg></div>
+        <h3>Cabinet &amp; Baking</h3>
+        <p>Scones, slices, muffins and a daily cake — baked in-house and best with a second coffee you didn't plan on.</p>
       </div>
       <div class="card">
-        <span class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M3 7h13v7a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z"/><path d="M16 9h3a2 2 0 0 1 0 4h-3"/><path d="M6 3v2M10 3v2"/></svg></span>
-        <h3>Grab-and-go takeaway</h3>
-        <p>Running late? Coffee, toasties and sweet things ready to walk out the door — quick, but never rushed on quality.</p>
+        <div class="card-ico"><svg fill="none" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 7h13v9H3zM16 10h3l2 2v4h-5M6 19a2 2 0 1 0 4 0M16 19a2 2 0 1 0 4 0"/></svg></div>
+        <h3>Grab &amp; Go</h3>
+        <p>Made-to-order toasties, sandwiches and salads boxed up fast for a lunch break that doesn't eat your whole hour.</p>
       </div>
       <div class="card">
-        <span class="ic"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="3.2"/><path d="M5.5 20a6.5 6.5 0 0 1 13 0"/></svg></span>
-        <h3>Catering &amp; platters</h3>
-        <p>Sorting morning tea for the office or a small gathering? We'll put together coffee and a platter of our baking to go.</p>
+        <div class="card-ico"><svg fill="none" stroke-width="1.8" viewBox="0 0 24 24"><path d="M4 6h16v12H4zM4 10h16M8 14h5"/></svg></div>
+        <h3>Catering &amp; Platters</h3>
+        <p>Morning-tea platters and coffee runs for the office or a small gathering. Tell us the numbers and we'll sort it.</p>
       </div>
       <div class="card">
-        <span class="ic"><svg viewBox="0 0 24 24" fill="none"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 9h16"/><path d="M8 3v4M16 3v4"/></svg></span>
-        <h3>A spot to linger</h3>
-        <p>Comfy corners, free wi-fi and a friendly welcome — work, catch up with a mate, or just sit with a book for a bit.</p>
+        <div class="card-ico"><svg fill="none" stroke-width="1.8" viewBox="0 0 24 24"><path d="M7 4h10l-1 7H8L7 4zM6 11h12l-1 9H7l-1-9zM10 15h4"/></svg></div>
+        <h3>Loose-Leaf &amp; Cold</h3>
+        <p>A proper pot of tea, iced lattes, fresh juices and a few cold-drink treats for the warmer Canterbury days.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ===== ABOUT ===== -->
-<section id="about" class="about bg-bone">
+<!-- ABOUT -->
+<section id="about">
   <div class="wrap about-grid">
-    <div class="about-img">
-      <span class="tag">Our place</span>
-      <img src="https://images.unsplash.com/photo-1453614512568-c4024d13c247?w=1100&q=80&auto=format&fit=crop" alt="Inside Daydream Café — warm light and a relaxed corner to sit" width="1100" height="825" loading="lazy" />
+    <div class="about-media">
+      <img src="https://images.unsplash.com/photo-1453614512568-c4024d13c247?w=900&q=80&auto=format&fit=crop" alt="Inside Daydream Café — warm light and a quiet table" width="640" height="480" loading="lazy">
+      <div class="corner-tag"><small>Local &amp; family-run</small>Christchurch</div>
     </div>
-    <div>
-      <span class="eyebrow">Our story</span>
-      <h2 style="font-size:clamp(2rem,4.4vw,2.8rem);margin:.3em 0 .5em">A small Christchurch café built around good mornings</h2>
-      <p>Daydream Café started with a simple idea — a relaxed local where the coffee's reliably good, the food's honest and you're greeted like a regular from your first visit.</p>
-      <p>Run hands-on by Pan, it's the kind of place you slip into for five minutes and end up staying an hour. Whatever your morning looks like, there's a seat and a cup waiting.</p>
+    <div class="about-copy">
+      <p class="eyebrow">Our little café</p>
+      <h2>A calm corner of the city, run by people who love a good cup.</h2>
+      <p>Daydream Café started with a simple idea — a friendly room where the coffee is reliable, the food is honest, and nobody's rushing you out the door. We're a small, owner-run café, so the person who pours your coffee is usually the one who chose the beans.</p>
+      <p>Whether you're after a quiet table to work, a weekend brunch with friends, or just somewhere to sit and watch Christchurch go by, you're welcome here.</p>
       <ul class="checklist">
-        <li><span class="tick"><svg viewBox="0 0 24 24"><path d="M5 12l4 4 10-11"/></svg></span> Locally owned and run, right here in Christchurch</li>
-        <li><span class="tick"><svg viewBox="0 0 24 24"><path d="M5 12l4 4 10-11"/></svg></span> Coffee from local roasters, dialled in fresh daily</li>
-        <li><span class="tick"><svg viewBox="0 0 24 24"><path d="M5 12l4 4 10-11"/></svg></span> Baking and brunch made in-house, not trucked in</li>
+        <li><svg fill="none" stroke-width="2" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg> Locally owned and run by the people you'll meet</li>
+        <li><svg fill="none" stroke-width="2" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg> Baking and brunch made fresh on-site each day</li>
+        <li><svg fill="none" stroke-width="2" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg> Dine in, takeaway or order ahead — your call</li>
       </ul>
     </div>
   </div>
 </section>
 
-<!-- ===== CREW ===== -->
-<section id="crew">
+<!-- CREW -->
+<section id="team" class="bg-cream">
   <div class="wrap">
     <div class="section-head">
-      <span class="badge">Example team</span>
-      <h2>The faces behind the counter</h2>
-      <p>A small crew who'll learn your order before they learn your name. Here's who keeps Daydream humming.</p>
+      <p class="eyebrow">Behind the counter</p>
+      <h2>The people who make the place.</h2>
+      <p>Small team, familiar faces — you'll get to know us pretty quickly.</p>
     </div>
-    <div class="crew-cards">
+    <div class="crew-grid">
       <div class="crew-card">
         <div class="avatar">P</div>
+        <span class="role-tag">Owner</span>
         <h3>Pan</h3>
-        <div class="role">Owner / Host</div>
-        <p>Behind the machine most mornings — sets the tone, knows the regulars and makes sure every coffee leaves the way it should.</p>
+        <p>Runs the café day to day and is usually the friendly face at the counter sorting your order and remembering your usual.</p>
       </div>
       <div class="crew-card">
+        <span class="badge">Example role</span>
         <div class="avatar">HB</div>
-        <h3>Head Barista</h3>
-        <div class="role">Coffee Lead</div>
-        <p>Dials in the grind, looks after the roast rotation and pours the latte art you didn't want to disturb.</p>
+        <span class="role-tag">Head Barista</span>
+        <h3>Coffee Lead</h3>
+        <p>Looks after the espresso side of things — dialling in the grind so every cup that leaves the machine tastes the way it should.</p>
       </div>
       <div class="crew-card">
-        <div class="avatar">KC</div>
-        <h3>Kitchen &amp; Cabinet</h3>
-        <div class="role">Brunch &amp; Baking</div>
-        <p>First one in to start the baking — the reason the cabinet's full and the brunch lands hot and on time.</p>
+        <span class="badge">Example role</span>
+        <div class="avatar">FK</div>
+        <span class="role-tag">Front &amp; Kitchen</span>
+        <h3>Brunch &amp; Service</h3>
+        <p>Handles the cabinet baking, brunch plates and making sure your table's looked after from hello to the last bite.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ===== REVIEWS ===== -->
-<section id="reviews" class="bg-bone">
+<!-- REVIEWS -->
+<section id="reviews">
   <div class="wrap">
     <div class="section-head">
       <span class="badge">Example reviews</span>
-      <h2>What locals say over their second cup</h2>
-      <p>A few words from people who've made Daydream part of their week.</p>
+      <h2>What locals say over a coffee.</h2>
+      <p>A sample of the kind of feedback a café like Daydream loves to hear.</p>
     </div>
-    <div class="review-cards">
-      <div class="review">
+    <div class="review-grid">
+      <div class="review-card">
         <div class="stars">★★★★★</div>
-        <p>"Best flat white I've found this side of town, and the staff actually remember you. My go-to before work now."</p>
-        <div class="who">Hannah M.</div>
-        <div class="where">Riccarton, Christchurch</div>
+        <p class="quote">"Best flat white I've had in town and the staff actually remember you. My go-to before work now."</p>
+        <p class="review-meta"><span>Hannah M.</span> · Riccarton</p>
       </div>
-      <div class="review">
+      <div class="review-card">
         <div class="stars">★★★★★</div>
-        <p>"Took the whole family for brunch on Sunday — eggs were spot on, kids loved the hotcakes, and no one rushed us out. Lovely spot."</p>
-        <div class="who">Tama R.</div>
-        <div class="where">Addington, Christchurch</div>
+        <p class="quote">"Took the whole family for weekend brunch — big plates, friendly service and the kids were sorted too. Lovely spot."</p>
+        <p class="review-meta"><span>Dave T.</span> · Addington</p>
       </div>
-      <div class="review">
+      <div class="review-card">
         <div class="stars">★★★★★</div>
-        <p>"Cosy little place with a proper neighbourhood feel. The cabinet baking is dangerous — that caramel slice is a weekly habit now."</p>
-        <div class="who">Sophie L.</div>
-        <div class="where">Merivale, Christchurch</div>
+        <p class="quote">"Cosy, unhurried and the cabinet baking is dangerous. Easily my favourite quiet-corner café in the central city."</p>
+        <p class="review-meta"><span>Priya N.</span> · Merivale</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ===== REVIEW FUNNEL BANNER ===== -->
+<!-- REVIEW FUNNEL BANNER -->
 <section class="funnel">
   <div class="wrap">
     <div class="stars">★★★★★</div>
-    <h2>Enjoyed your visit to Daydream?</h2>
-    <p>A quick review helps other locals find us — and honestly, it makes our day. It only takes a minute.</p>
+    <h2>Enjoyed your visit?</h2>
+    <p>A quick review helps other Christchurch locals find us — and honestly, it makes our day. It only takes a moment.</p>
     <a href="review.html" class="btn btn-primary">Leave us a review</a>
   </div>
 </section>
 
-<!-- ===== CONTACT ===== -->
+<!-- CONTACT -->
 <section id="visit" class="contact">
   <div class="wrap contact-grid">
-    <div>
-      <span class="eyebrow">Find us</span>
-      <h2>Drop in, or get in touch</h2>
-      <div class="contact-info">
-        <div class="ci-row">
-          <span class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M5 4h4l1.5 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.5v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/></svg></span>
-          <div><div class="lbl">Phone</div><a href="tel:+6433584859">03 358 4859</a></div>
-        </div>
-        <div class="ci-row">
-          <span class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-5.2-7-11a7 7 0 1 1 14 0c0 5.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.4"/></svg></span>
-          <div><div class="lbl">Where</div><a href="https://maps.google.com/?q=Christchurch+central" target="_blank" rel="noopener">Central Christchurch · view on map</a></div>
-        </div>
-        <div class="ci-row">
-          <span class="ic"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2" stroke-linecap="round"/></svg></span>
-          <div><div class="lbl">Hours</div>
-            <div class="hours"><b>Mon – Fri</b> 7am – 3pm<br><b>Sat – Sun</b> 8am – 3pm<br>Kitchen until 2:30pm daily</div>
-          </div>
+    <div class="contact-info">
+      <p class="eyebrow">Come say hello</p>
+      <h2>Find us, or send a quick message.</h2>
+      <p class="intro">Pop in for a coffee, or get in touch about a booking, catering, or anything else — we'll get back to you as soon as we can.</p>
+      <div class="contact-line">
+        <svg fill="none" stroke-width="1.8" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <div><div class="lbl">Phone</div><a href="tel:+6433584859" class="val">+64 3 358 4859</a></div>
+      </div>
+      <div class="contact-line">
+        <svg fill="none" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+        <div><div class="lbl">Where</div><div class="val">Central Christchurch</div><a href="https://www.google.com/maps/search/Daydream+Cafe+Christchurch" target="_blank" rel="noopener" style="color:#e7b79b;font-size:14px;">Open in Google Maps →</a></div>
+      </div>
+      <div class="contact-line">
+        <svg fill="none" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <div>
+          <div class="lbl">Hours</div>
+          <div class="hours"><strong>Mon – Fri</strong> &nbsp;7:00am – 3:00pm<br><strong>Sat – Sun</strong> &nbsp;8:00am – 2:30pm</div>
         </div>
       </div>
     </div>
 
-    <form action="https://formsubmit.co/pan@daydreamcafe.co.nz" method="POST">
+    <div class="form-card">
       <h3>Send us a message</h3>
-      <p class="sub">Catering, a function, or just a question — we'll get back to you.</p>
-      <input type="hidden" name="_subject" value="New enquiry from Daydream Café website" />
-      <input type="hidden" name="_template" value="table" />
-      <input type="text" name="_honey" style="display:none" />
-      <div class="row2">
-        <div class="field"><label for="name">Name</label><input id="name" name="name" type="text" required placeholder="Your name" /></div>
-        <div class="field"><label for="phone">Phone</label><input id="phone" name="phone" type="tel" placeholder="Best number" /></div>
-      </div>
-      <div class="row2">
-        <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" required placeholder="you@email.com" /></div>
-        <div class="field"><label for="enquiry">Enquiry type</label>
-          <select id="enquiry" name="enquiry">
-            <option>General question</option>
+      <p class="sub">Booking, catering or just a question — fill this in and we'll be in touch.</p>
+      <form action="https://formsubmit.co/hello@daydreamcafe.co.nz" method="POST">
+        <input type="hidden" name="_subject" value="New enquiry from Daydream Café website">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <div class="form-row">
+          <div class="field">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" placeholder="Your name" required>
+          </div>
+          <div class="field">
+            <label for="phone">Phone</label>
+            <input type="tel" id="phone" name="phone" placeholder="Best number to reach you">
+          </div>
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="you@email.com" required>
+        </div>
+        <div class="field">
+          <label for="type">What's it about?</label>
+          <select id="type" name="enquiry_type">
+            <option>General enquiry</option>
+            <option>Group booking</option>
             <option>Catering / platters</option>
-            <option>Function or group booking</option>
             <option>Feedback</option>
           </select>
         </div>
-      </div>
-      <div class="field"><label for="message">How can we help?</label><textarea id="message" name="message" placeholder="Tell us what you're after — numbers, date, anything we should know."></textarea></div>
-      <button type="submit" class="btn btn-primary">Send enquiry</button>
-    </form>
+        <div class="field">
+          <label for="message">Your message</label>
+          <textarea id="message" name="message" placeholder="Tell us a little about what you're after — date, numbers, anything helpful."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">Send message</button>
+      </form>
+    </div>
   </div>
 </section>
 
-<!-- ===== FOOTER ===== -->
+<!-- FOOTER -->
 <footer>
   <div class="wrap">
     <div class="foot-grid">
       <div>
-        <div class="foot-brand">Daydream Café</div>
-        <p>A warm little spot for coffee, brunch and fresh baking in central Christchurch. Come in slow, leave a regular.</p>
+        <div class="foot-brand">Daydream<span>.</span> Café</div>
+        <p style="margin-top:8px;max-width:300px;font-size:14px;">A warm little café for unhurried coffee and all-day brunch in central Christchurch.</p>
       </div>
-      <div class="foot-col">
-        <h5>Visit</h5>
-        <div class="foot-links">
-          <a href="#menu">What we do</a>
-          <a href="#about">Our story</a>
-          <a href="#visit">Find us &amp; hours</a>
-          <a href="tel:+6433584859">03 358 4859</a>
-        </div>
-      </div>
-      <div class="foot-col">
-        <h5>More</h5>
-        <div class="foot-links">
-          <a href="review.html">Leave a review</a>
-          <a href="private.html">Private dining</a>
-          <a href="terms.html">Terms</a>
-          <a href="privacy.html">Privacy</a>
-        </div>
+      <div class="foot-links">
+        <a href="#menu">Menu</a>
+        <a href="#about">About</a>
+        <a href="#visit">Visit</a>
+        <a href="review.html">Leave a review</a>
+        <a href="terms.html">Terms</a>
+        <a href="privacy.html">Privacy</a>
       </div>
     </div>
     <div class="foot-bottom">
       <span>© <span id="yr"></span> Daydream Café · Christchurch, New Zealand</span>
-      <span>Demo site · built by Scaled Solutions</span>
+      <span>Demo site · <a href="private.html" style="color:rgba(255,255,255,0.5);">About this demo</a></span>
     </div>
   </div>
 </footer>
@@ -464,18 +299,20 @@
 <script>
   document.getElementById('yr').textContent = new Date().getFullYear();
 
-  // Rolling hero — lazy-load non-first slides, crossfade, pause under reduced motion
-  (function(){
+  // Rolling hero — lazy load all but first, respect reduced motion
+  (function () {
     var slides = Array.prototype.slice.call(document.querySelectorAll('.hero-slide'));
-    if(slides.length < 2) return;
-    // hydrate lazy backgrounds
-    slides.forEach(function(s){
-      if(s.dataset.src){ var img = new Image(); img.src = s.dataset.src; img.onload = function(){ s.style.backgroundImage = "url('"+s.dataset.src+"')"; }; }
+    slides.forEach(function (s) {
+      if (s.dataset.src) {
+        var img = new Image();
+        img.onload = function () { s.style.backgroundImage = "url('" + s.dataset.src + "')"; };
+        img.src = s.dataset.src;
+      }
     });
-    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-    if(reduce.matches) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (slides.length < 2) return;
     var i = 0;
-    setInterval(function(){
+    setInterval(function () {
       slides[i].classList.remove('active');
       i = (i + 1) % slides.length;
       slides[i].classList.add('active');
